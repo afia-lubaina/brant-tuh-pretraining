@@ -1,33 +1,18 @@
 # BRaNT Pretraining on TUH EEG
 
-Self-supervised masked pretraining of a **BRaNT**-style two-stage transformer on
-clinical EEG from the **Temple University Hospital (TUH)** corpora, with a data
-pipeline that handles the two things that make TUH awkward to train on: every
-recording has a different montage size, and every recording has a different
-duration.
+☁️ **Kaggle Notebook:** [View on Kaggle](https://www.kaggle.com/code/shahrazhussain/merging-tusl-tuh?scriptVersionId=285356165)
 
-The pretraining objective is masked signal modelling — a fraction of
-(channel, timestep) patches are replaced with a mask token and the model
-reconstructs their raw samples, scored by mean absolute error over the masked
-patches only.
+This repository implements self-supervised masked pretraining of a BRANT-style two-stage transformer on clinical EEG recordings from the Temple University Hospital (TUH) EEG corpus. It includes a preprocessing and training pipeline for heterogeneous EEG recordings, supporting variable channel configurations and recording durations through a unified data loading framework.
 
 ---
 
-## Status
+## Current Status
 
-**This is a working, tested pipeline. It is not a trained model.**
+This repository provides a working and tested implementation of the pretraining pipeline, rather than a fully pretrained model.
 
-The reference run in `notebooks/01_original_exploration.ipynb` used 25
-recordings for a single epoch (2 training batches, 1 validation batch) and
-reached a validation MAE of 1.034 — which is approximately what an untrained
-network scores on z-normalised input. That run demonstrates that the pipeline
-executes end to end on real EDF data at realistic batch shapes
-`(16, 41, 256, 200)`; it does not demonstrate that anything was learned.
+A reference run on a small subset of the TUH EEG corpus verified the end-to-end data preprocessing, batching, and training workflow on real EDF recordings. The experiment was intended to validate the implementation and data pipeline, not to assess model performance.
 
-Meaningful pretraining needs on the order of 10³–10⁴ recordings and tens of
-epochs. See [Known issues](docs/KNOWN_ISSUES.md) for what should be fixed before
-committing that compute.
-
+Training a robust foundation model will require substantially larger-scale pretraining on the full dataset over multiple epochs.
 ---
 
 ## What is implemented
